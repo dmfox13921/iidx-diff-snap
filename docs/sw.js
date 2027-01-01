@@ -1,4 +1,4 @@
-const CACHE='iidx-diff-snap-web-0.2-20270102';
+const CACHE='iidx-diff-snap-web-0.3-20270102';
 const ASSETS=['./','index.html','style.css','app.js','matcher.js','vision.js','charts.json','digit-shapes.tsv','manifest.webmanifest','icon-192.png','icon-512.png','tesseract.min.js','worker.min.js','eng.traineddata.gz','jpn.traineddata.gz','tesseract-core-lstm.wasm.js','tesseract-core-simd-lstm.wasm.js','tesseract-core-relaxedsimd-lstm.wasm.js'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(ASSETS.map(a=>new Request(new URL(a,self.registration.scope),{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('iidx-diff-snap-web-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));

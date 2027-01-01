@@ -16,7 +16,13 @@ class ChartMatcher{
  const cs=this.buckets.get(this.key(m,type,evidence,p))||[];let best=-1,second=-1,winner=null;
  for(const c of cs){let score=-1;for(const a of c.aliases){const max=Math.max(a.length,n.length);if(Math.abs(a.length-n.length)>Math.max(1,Math.floor(max*.20)))continue;score=Math.max(score,1-lev(n,a)/max)}if(score>best){second=best;best=score;winner=c}else second=Math.max(second,score)}
  const min=evidence?(n.length===4&&/^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]+$/u.test(n)?.75:.80):.90;
- if(!winner||best<min||second>=0&&best-second<(evidence?(n.length<=4?.20:.10):.15))return null;
+ if(!winner||best<min||second>=0&&best-second<(evidence?(n.length<=4?.20:.10):.15)){
+  // An occluded or decorated long title may lose its ending. Only accept a unique, long initial phrase when an official level is available.
+  if(evidence){const first=norm(pieces[0]||''),prefixes=[n,first].filter(x=>x.length>=6);let candidates=cs.filter(c=>c.aliases.some(a=>prefixes.some(p=>a.startsWith(p)&&p.length>=Math.min(9,Math.ceil(a.length*.52)))));if(candidates.length===1)return{chart:candidates[0],fuzzy:true};
+   const stem=norm(pieces.slice(0,2).join(' '));if(stem.length>=8){let ranking=cs.map(c=>({chart:c,s:Math.max(...c.aliases.map(a=>{if(a.length<stem.length+1)return 0;let b=0;for(let len=Math.max(8,stem.length-1);len<=stem.length+1;len++)b=Math.max(b,1-lev(stem,a.slice(0,len))/Math.max(stem.length,len));return b}))})).sort((a,b)=>b.s-a.s);if(ranking[0]?.s>=.83&&ranking[0].s-(ranking[1]?.s||0)>=.13)return {chart:ranking[0].chart,fuzzy:true}}
+   }
+  return null
+ }
  return {chart:winner,fuzzy:true};
  }
  rating(c,g){return c.mode==='DP'?c.ratings[1]:c.ratings[g==='EASY'?0:g==='HARD'?2:1]}
