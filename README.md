@@ -59,3 +59,15 @@ DB 업데이트: 2027.01.01 (KST)
 </details>
 
 **자료 출처:** [CPI:Next](https://cpi-next.com/pred.html?tab=detail) · [SNJ@KMZS](https://zasa.sakura.ne.jp/dp/) · [ereter.net](https://ereter.net/iidxsongs/analytics/perlevel/)
+
+
+## 웹앱 (베타)
+
+앱 설치가 어렵거나 iOS 기기를 사용하는 경우 아래 웹앱을 이용해 주세요.
+
+**[웹앱 실행](https://dmfox13921.github.io/iidx-diff-snap/)**
+
+- Safari, Chrome 등 최신 브라우저에서 사용 가능합니다. iOS에서는 Safari 공유 메뉴의 홈 화면에 추가 기능을 이용할 수 있습니다.
+- 최초 실행 시 OCR 모델과 DB를 내려받기 위한 인터넷 연결이 필요하며, 준비 완료 후에는 오프라인으로 분석할 수 있습니다. 브라우저 저장 데이터를 삭제하면 다시 내려받아야 합니다.
+- 촬영 이미지는 기기 내에서만 분석하며 외부 AI API 또는 GPT 토큰을 사용하지 않습니다. 카메라 권한이 필요합니다.
+- 웹 베타는 Android 앱과 OCR 엔진이 달라 분석 속도 및 인식 정확도에 차이가 있을 수 있습니다. iOS 실제 기기 검증은 아직 진행 전입니다.
